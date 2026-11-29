@@ -21,14 +21,14 @@ namespace DevArt.Models
                 // Force TLS 1.2 for modern SMTP providers like Gmail/Outlook
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls;
 
-                string smtpHost = ConfigurationManager.AppSettings["SmtpHost"] ?? "smtp.gmail.com";
+                string smtpHost = EnvConfig.Get("SMTP_HOST", "SmtpHost", "smtp.gmail.com");
                 int smtpPort = 587;
-                int.TryParse(ConfigurationManager.AppSettings["SmtpPort"] ?? "587", out smtpPort);
-                string smtpUsername = ConfigurationManager.AppSettings["SmtpUsername"] ?? string.Empty;
-                string smtpPassword = ConfigurationManager.AppSettings["SmtpPassword"] ?? string.Empty;
-                string smtpFrom = ConfigurationManager.AppSettings["SmtpFrom"] ?? "noreply@devart.com";
+                int.TryParse(EnvConfig.Get("SMTP_PORT", "SmtpPort", "587"), out smtpPort);
+                string smtpUsername = EnvConfig.Get("SMTP_USERNAME", "SmtpUsername", string.Empty);
+                string smtpPassword = EnvConfig.Get("SMTP_PASSWORD", "SmtpPassword", string.Empty);
+                string smtpFrom = EnvConfig.Get("SMTP_FROM", "SmtpFrom", "noreply@devart.com");
                 bool enableSsl = true;
-                bool.TryParse(ConfigurationManager.AppSettings["SmtpEnableSsl"] ?? "true", out enableSsl);
+                bool.TryParse(EnvConfig.Get("SMTP_ENABLE_SSL", "SmtpEnableSsl", "true"), out enableSsl);
 
                 string subject = "DevArt - Your Password Reset Verification Code";
                 string body = string.Format(@"

@@ -10,10 +10,6 @@ namespace DevArt.Admin
     /// </summary>
     public partial class AdminLogin : Page
     {
-        // Demo credentials. A real build would read these from a Staff table.
-        private const string StaffEmail = "admin@devart.com";
-        private const string StaffPassword = "Admin@123";
-
         protected void Page_Load(object sender, EventArgs e)
         {
         }
@@ -22,9 +18,14 @@ namespace DevArt.Admin
         {
             string email = txtEmail.Text.Trim();
             string pass = txtPassword.Text;
+            string envEmail = DevArt.Models.EnvConfig.Get("ADMIN_EMAIL");
+            string envPass  = DevArt.Models.EnvConfig.Get("ADMIN_PASSWORD");
+
             args.IsValid =
                 DevArt.Models.DbHelper.AdminExists(email, pass) ||
-                (string.Equals(email, StaffEmail, StringComparison.OrdinalIgnoreCase) && pass == StaffPassword);
+                (!string.IsNullOrEmpty(envPass) &&
+                 string.Equals(email, envEmail, StringComparison.OrdinalIgnoreCase) &&
+                 pass == envPass);
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)

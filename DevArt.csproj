@@ -383,6 +383,7 @@
     <Compile Include="Models\CartService.cs" />
     <Compile Include="Models\AppData.cs" />
     <Compile Include="Models\DbHelper.cs" />
+    <Compile Include="Models\EnvConfig.cs" />
     <Compile Include="Models\ValidationRules.cs" />
     <Compile Include="Profile.aspx.cs">
       <DependentUpon>Profile.aspx</DependentUpon>

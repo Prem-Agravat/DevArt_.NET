@@ -84,8 +84,13 @@ namespace DevArt
             string email = mtxtEmail.Text.Trim();
             string pass = mtxtPassword.Text;
 
-            // Admin check
-            if (DbHelper.AdminExists(email, pass) || (string.Equals(email, "admin@devart.com", StringComparison.OrdinalIgnoreCase) && pass == "Admin@123"))
+            // Admin check (database Admins table or .env fallback)
+            string envAdminEmail = EnvConfig.Get("ADMIN_EMAIL");
+            string envAdminPass  = EnvConfig.Get("ADMIN_PASSWORD");
+            if (DbHelper.AdminExists(email, pass) ||
+                (!string.IsNullOrEmpty(envAdminPass) &&
+                 string.Equals(email, envAdminEmail, StringComparison.OrdinalIgnoreCase) &&
+                 pass == envAdminPass))
             {
                 args.IsValid = true;
                 return;
