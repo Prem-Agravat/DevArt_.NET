@@ -82,7 +82,8 @@ namespace DevArt.Models
             }
             catch (Exception ex)
             {
-                errorMessage = ex.Message;
+                string detail = ex.InnerException != null ? " (" + ex.InnerException.Message + ")" : string.Empty;
+                errorMessage = ex.Message + detail;
                 return false;
             }
         }

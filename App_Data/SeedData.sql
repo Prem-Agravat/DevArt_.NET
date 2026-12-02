@@ -18,10 +18,10 @@ INSERT INTO Products (CategoryId, Name, Description, Price, Stock, Image, Rating
  499.00, 24, 'category_torans.jpg', 4.8, 1),
 (1, 'Beaded Heritage Toran',
  'Heirloom-quality beadwork that brings auspiciousness and colour to a modern doorway, made by Rajkot artisans.',
- 749.00, 12, 'category_torans.jpg', 4.6, 1),
+ 749.00, 12, 'product_beaded_toran.jpg', 4.6, 1),
 (1, 'Festive Torans Trio',
  'Three coordinated torans sized for a main door, a puja room and a window.',
- 1299.00, 0, 'category_torans.jpg', 4.7, 0),
+ 1299.00, 0, 'product_festive_torans_trio.jpg', 4.7, 0),
 (2, 'Velvet Accent Pillow',
  'A plush velvet accent pillow cover in a deep jewel tone, finished with a hidden zip and piped edges.',
  499.00, 30, 'product_velvet_pillow.jpg', 4.7, 1),
@@ -33,7 +33,7 @@ INSERT INTO Products (CategoryId, Name, Description, Price, Stock, Image, Rating
  599.00, 22, 'category_cushion.jpg', 4.4, 1),
 (2, 'Woven Linen Scarf - Sage',
  'A featherweight handloom linen wrap in a soft sage, woven on a pit loom.',
- 499.00, 26, 'product_velvet_pillow.jpg', 4.1, 1),
+ 499.00, 26, 'product_woven_linen_scarf.jpg', 4.1, 1),
 (3, 'Artisanal Ceramic Vase',
  'A studio-fired stoneware vase with a matte sand glaze, thrown and finished entirely by hand.',
  1299.00, 9, 'product_ceramic_vase.jpg', 4.9, 1),
@@ -48,7 +48,7 @@ INSERT INTO Products (CategoryId, Name, Description, Price, Stock, Image, Rating
  1899.00, 15, 'category_bedsheet.jpg', 4.6, 1),
 (4, 'Sanganeri Print Bedsheet',
  'Traditional Sanganeri hand-block florals on a soft cotton base, colour-fast and pre-shrunk.',
- 1499.00, 20, 'category_bedsheet.jpg', 4.2, 1);
+ 1499.00, 20, 'product_sanganeri_bedsheet.jpg', 4.2, 1);
 
 -- ---------------------------------------------------------------- Offers
 INSERT INTO Offers (Code, Title, Description, DiscountType, DiscountValue, MinAmount, MaxDiscount, StartDate, EndDate, IsActive) VALUES

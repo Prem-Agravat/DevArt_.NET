@@ -78,19 +78,24 @@ namespace DevArt
 
         // ================================================================ MODAL LOGIN
 
+        /// <summary>Checks whether the credentials match an Admin account in DB or .env.</summary>
+        private static bool IsAdminCredentials(string email, string pass)
+        {
+            string envAdminEmail = EnvConfig.Get("ADMIN_EMAIL");
+            string envAdminPass  = EnvConfig.Get("ADMIN_PASSWORD");
+            return DbHelper.AdminExists(email, pass) ||
+                   (!string.IsNullOrEmpty(envAdminPass) &&
+                    string.Equals(email, envAdminEmail, StringComparison.OrdinalIgnoreCase) &&
+                    pass == envAdminPass);
+        }
+
         /// <summary>Server-side credential check for the modal login form (Customer + Admin).</summary>
         protected void mcvCredentials_ServerValidate(object source, ServerValidateEventArgs args)
         {
             string email = mtxtEmail.Text.Trim();
             string pass = mtxtPassword.Text;
 
-            // Admin check (database Admins table or .env fallback)
-            string envAdminEmail = EnvConfig.Get("ADMIN_EMAIL");
-            string envAdminPass  = EnvConfig.Get("ADMIN_PASSWORD");
-            if (DbHelper.AdminExists(email, pass) ||
-                (!string.IsNullOrEmpty(envAdminPass) &&
-                 string.Equals(email, envAdminEmail, StringComparison.OrdinalIgnoreCase) &&
-                 pass == envAdminPass))
+            if (IsAdminCredentials(email, pass))
             {
                 args.IsValid = true;
                 return;
@@ -112,7 +117,7 @@ namespace DevArt
             string pass = mtxtPassword.Text;
 
             // Admin login route
-            if (string.Equals(email, "admin@devart.com", StringComparison.OrdinalIgnoreCase) && pass == "Admin@123")
+            if (IsAdminCredentials(email, pass))
             {
                 Session["AdminUser"] = email;
                 Response.Redirect("~/Admin/Dashboard.aspx", false);
@@ -121,6 +126,8 @@ namespace DevArt
 
             // Customer login route
             UserAccount user = AppData.FindUser(email, pass);
+            if (user == null) return;
+
             Session["CurrentUser"] = user;
             Session["UserEmail"]   = user.Email;
 

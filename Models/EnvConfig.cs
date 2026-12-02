@@ -19,6 +19,12 @@ namespace DevArt.Models
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
             string envPath = Path.Combine(baseDir, ".env");
 
+            if (!File.Exists(envPath) && System.Web.Hosting.HostingEnvironment.IsHosted)
+            {
+                string mapped = System.Web.Hosting.HostingEnvironment.MapPath("~/.env");
+                if (!string.IsNullOrEmpty(mapped)) envPath = mapped;
+            }
+
             if (!File.Exists(envPath)) return values;
 
             foreach (string rawLine in File.ReadAllLines(envPath))

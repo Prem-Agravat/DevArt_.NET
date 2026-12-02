@@ -66,9 +66,9 @@
 
                     <!-- THUMBNAIL PREVIEWS -->
                     <div class="item-detail-thumbs">
-                        <img src="<%= imgProduct.ImageUrl %>" class="item-detail-thumb active" onclick="document.getElementById('<%= imgProduct.ClientID %>').src=this.src;" />
-                        <img src="<%= imgProduct.ImageUrl %>" class="item-detail-thumb" onclick="document.getElementById('<%= imgProduct.ClientID %>').src=this.src;" />
-                        <img src="<%= imgProduct.ImageUrl %>" class="item-detail-thumb" onclick="document.getElementById('<%= imgProduct.ClientID %>').src=this.src;" />
+                        <img src="<%= ResolveUrl(imgProduct.ImageUrl) %>" alt="<%= Server.HtmlEncode(imgProduct.AlternateText) %>" class="item-detail-thumb active" onclick="selectProductThumb(this, 0);" />
+                        <img src="<%= ResolveUrl(imgProduct.ImageUrl) %>" alt="<%= Server.HtmlEncode(imgProduct.AlternateText) %>" class="item-detail-thumb" onclick="selectProductThumb(this, 1);" />
+                        <img src="<%= ResolveUrl(imgProduct.ImageUrl) %>" alt="<%= Server.HtmlEncode(imgProduct.AlternateText) %>" class="item-detail-thumb" onclick="selectProductThumb(this, 2);" />
                     </div>
 
                     <!-- CAROUSEL DOTS -->
@@ -77,6 +77,17 @@
                         <span class="dot"></span>
                         <span class="dot"></span>
                     </div>
+
+                    <script type="text/javascript">
+                        function selectProductThumb(el, idx) {
+                            var main = document.getElementById('<%= imgProduct.ClientID %>');
+                            if (main) main.src = el.src;
+                            var thumbs = document.querySelectorAll('.item-detail-thumb');
+                            for (var i = 0; i < thumbs.length; i++) thumbs[i].classList.toggle('active', i === idx);
+                            var dots = document.querySelectorAll('.item-detail-dots .dot');
+                            for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('active', j === idx);
+                        }
+                    </script>
                 </div>
 
                 <!-- RIGHT SIDE: PRODUCT SUMMARY & ACTIONS -->
