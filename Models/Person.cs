@@ -10,6 +10,7 @@ namespace DevArt.Models
     {
         private string _fullName;
 
+        /// <summary>Initializes CreatedOn to the current local timestamp.</summary>
         protected Person()
         {
             CreatedOn = DateTime.Now;

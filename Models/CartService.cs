@@ -98,6 +98,7 @@ namespace DevArt.Models
             if (line != null) Items.Remove(line);
         }
 
+        /// <summary>Clears all cart line items and any applied promo code from Session.</summary>
         public static void Clear()
         {
             Session.Remove(CartKey);

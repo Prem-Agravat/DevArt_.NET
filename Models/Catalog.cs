@@ -48,6 +48,7 @@ namespace DevArt.Models
             get { return IsNew ? "New Collection" : Category; }
         }
 
+        /// <summary>True when at least one unit is available in inventory.</summary>
         public bool InStock
         {
             get { return Stock > 0; }
