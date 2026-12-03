@@ -25,6 +25,7 @@ namespace DevArt
             }
         }
 
+        /// <summary>Loads the requested product details and customer reviews, or displays the missing-item panel.</summary>
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Current == null)

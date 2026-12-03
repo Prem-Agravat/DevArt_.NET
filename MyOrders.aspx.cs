@@ -48,6 +48,7 @@ namespace DevArt
             pnlEmpty.Visible = rows.Count == 0;
         }
 
+        /// <summary>Resolves a thumbnail image filename for the first product in an order.</summary>
         public string GetProductImage(object productNameObj)
         {
             string name = Convert.ToString(productNameObj);

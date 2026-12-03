@@ -25,6 +25,7 @@ namespace DevArt
             }
         }
 
+        /// <summary>Resolves a stored product image path to a valid relative or external URL.</summary>
         public string FormatImageUrl(object imgObj)
         {
             string img = Convert.ToString(imgObj);

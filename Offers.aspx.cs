@@ -11,6 +11,7 @@ namespace DevArt
         public int OfferCount { get; set; }
         public bool IsFromCart { get; set; }
 
+        /// <summary>Handles AJAX promo selection requests and binds active offers on page load.</summary>
         protected void Page_Load(object sender, EventArgs e)
         {
             if (string.Equals(Request.QueryString["action"], "setPromo", StringComparison.OrdinalIgnoreCase))
