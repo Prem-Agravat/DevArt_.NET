@@ -49,6 +49,7 @@ namespace DevArt
             args.IsValid = (args.Value ?? string.Empty).Trim().Length >= 6;
         }
 
+        /// <summary>Validates and saves a new shipping address for the current user.</summary>
         protected void btnSave_Click(object sender, EventArgs e)
         {
             Page.Validate("Address");

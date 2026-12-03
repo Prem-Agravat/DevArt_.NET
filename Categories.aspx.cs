@@ -8,6 +8,7 @@ namespace DevArt
     /// <summary>Category landing page (Figma frame 10).</summary>
     public partial class Categories : Page
     {
+        /// <summary>Groups available products by category to populate the category tiles on initial load.</summary>
         protected void Page_Load(object sender, EventArgs e)
         {
             if (IsPostBack) return;

@@ -16,6 +16,7 @@ namespace DevArt
             get { return Session["CurrentUser"] as UserAccount; }
         }
 
+        /// <summary>Populates profile fields and recent order summaries for signed-in customers.</summary>
         protected void Page_Load(object sender, EventArgs e)
         {
             if (rngDob != null)

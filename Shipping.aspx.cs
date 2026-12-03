@@ -6,6 +6,7 @@ using DevArt.Models;
 
 namespace DevArt
 {
+    /// <summary>Checkout step 2 - shipping address selection and order summary.</summary>
     public partial class Shipping : Page
     {
         public int SelectedAddressId

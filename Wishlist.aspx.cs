@@ -25,6 +25,7 @@ namespace DevArt
             pnlEmpty.Visible = products.Count == 0;
         }
 
+        /// <summary>Handles AddToCart and Remove actions for saved wishlist items.</summary>
         protected void rptWishlist_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             int productId;

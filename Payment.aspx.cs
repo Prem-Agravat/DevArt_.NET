@@ -16,6 +16,7 @@ namespace DevArt
             }
         }
 
+        /// <summary>Verifies login, non-empty cart, and selected shipping address before rendering payment summary.</summary>
         protected void Page_Load(object sender, EventArgs e)
         {
             UserAccount user = Session["CurrentUser"] as UserAccount;
