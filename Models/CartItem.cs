@@ -17,6 +17,7 @@
 
         public string GiftNote { get; set; }
 
+        /// <summary>Computed line total (Rate * Quantity).</summary>
         public decimal Amount
         {
             get { return Rate * Quantity; }

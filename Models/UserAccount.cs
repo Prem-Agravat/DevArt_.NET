@@ -22,6 +22,7 @@ namespace DevArt.Models
             get { return "Customer"; }
         }
 
+        /// <summary>Calculated age in years based on DateOfBirth, or 0 if unset.</summary>
         public int Age
         {
             get

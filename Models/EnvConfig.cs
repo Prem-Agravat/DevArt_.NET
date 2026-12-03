@@ -12,6 +12,7 @@ namespace DevArt.Models
     /// </summary>
     public static class EnvConfig
     {
+        /// <summary>Loads key=value pairs from the root .env file if present.</summary>
         private static Dictionary<string, string> LoadEnvFile()
         {
             Dictionary<string, string> values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

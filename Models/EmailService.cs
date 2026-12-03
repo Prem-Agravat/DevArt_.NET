@@ -5,6 +5,7 @@ using System.Net.Mail;
 
 namespace DevArt.Models
 {
+    /// <summary>Handles outbound transactional emails (such as password-reset OTPs) over SMTP.</summary>
     public static class EmailService
     {
         /// <summary>

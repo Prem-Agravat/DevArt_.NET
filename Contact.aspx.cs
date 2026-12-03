@@ -7,6 +7,7 @@ using DevArt.Models;
 
 namespace DevArt
 {
+    /// <summary>Code-behind for the Contact enquiry page with validation and enquiry history.</summary>
     public partial class Contact : Page
     {
         protected void Page_Load(object sender, EventArgs e)

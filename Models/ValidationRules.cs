@@ -30,6 +30,7 @@ namespace DevArt.Models
                 && Regex.IsMatch(password, @"[!@#$%^&*()_\-+=\[\]{};:,.?]");
         }
 
+        /// <summary>Returns true when the trimmed email matches <see cref="EmailPattern"/>.</summary>
         public static bool IsValidEmail(string email)
         {
             return !string.IsNullOrWhiteSpace(email) && Regex.IsMatch(email.Trim(), EmailPattern);
